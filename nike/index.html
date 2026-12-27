@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike — Brand and Business Briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #12110e;
+      --ink-soft: #2a2823;
+      --paper: #f4f0e6;
+      --paper-2: #e7e1d4;
+      --volt: #d6ff3a;
+      --ember: #ff5c1a;
+      --mute: #8d877b;
+      --line: rgba(244, 240, 230, 0.16);
+      --line-dark: rgba(18, 17, 14, 0.14);
+      --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+      --sans: "Source Sans 3", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+
+    button, a { font: inherit; }
+
+    .deck {
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0 0 68px 0;
+      display: none;
+      padding: clamp(22px, 4.2vw, 56px) clamp(20px, 5vw, 72px) 28px;
+      overflow: auto;
+    }
+
+    .slide.active { display: flex; flex-direction: column; }
+
+    .slide.dark { background: var(--ink); color: var(--paper); }
+    .slide.light { background: var(--paper); color: var(--ink); }
+    .slide.volt { background: var(--volt); color: var(--ink); }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--volt);
+      margin-bottom: 14px;
+    }
+
+    .light .kicker, .volt .kicker { color: #6a6400; }
+    .volt .kicker { color: var(--ink); }
+
+    h1, h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 0.9;
+    }
+
+    h1 { font-size: clamp(72px, 16vw, 168px); }
+    h2 { font-size: clamp(42px, 7vw, 78px); margin-bottom: 22px; max-width: 16ch; }
+
+    .lede {
+      font-size: clamp(18px, 2.1vw, 24px);
+      line-height: 1.4;
+      max-width: 38ch;
+      color: #d9d3c6;
+    }
+
+    .light .lede, .volt .lede { color: var(--ink-soft); }
+
+    .spacer { flex: 1; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: var(--mute);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .slide.light .meta-row, .slide.volt .meta-row { color: #5c584f; }
+
+    .mark {
+      width: 72px;
+      height: 28px;
+      margin-bottom: 28px;
+    }
+
+    .title-slide {
+      justify-content: flex-end;
+      background:
+        linear-gradient(180deg, rgba(18,17,14,0.1), rgba(18,17,14,0.2)),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 46px,
+          rgba(214, 255, 58, 0.05) 46px 47px
+        ),
+        var(--ink);
+    }
+
+    .title-slide h1 span {
+      display: block;
+      color: var(--volt);
+    }
+
+    .title-slide .lede { margin: 22px 0 28px; }
+
+    .agenda {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      margin-top: 8px;
+      max-width: 720px;
+    }
+
+    .agenda li {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: clamp(20px, 2.4vw, 28px);
+    }
+
+    .agenda li:last-child { border-bottom: 1px solid var(--line); }
+
+    .agenda b {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--volt);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border-top: 3px solid var(--volt);
+      padding: 16px 14px 18px;
+      min-height: 148px;
+    }
+
+    .light .stat {
+      background: #fff;
+      border-top-color: var(--ink);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(36px, 4.4vw, 56px);
+      font-weight: 400;
+      line-height: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .stat span {
+      display: block;
+      color: #cfc8ba;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .light .stat span { color: #4e4a42; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(20px, 4vw, 48px);
+      align-items: start;
+      flex: 1;
+    }
+
+    .brands {
+      display: grid;
+      gap: 12px;
+    }
+
+    .brand {
+      padding: 16px 18px;
+      border-left: 4px solid var(--volt);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .light .brand { background: #fff; border-left-color: var(--ink); }
+
+    .brand h3 {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p, .note, .copy {
+      color: #d5cfc3;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .light .brand p, .light .note, .light .copy,
+    .volt .note, .volt .copy { color: #3f3c36; }
+
+    .quote {
+      font-size: clamp(26px, 3.4vw, 40px);
+      line-height: 1.15;
+      max-width: 18ch;
+      margin: 8px 0 18px;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 16px;
+      font-style: normal;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--volt);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .era {
+      min-height: 210px;
+      padding: 16px 14px;
+      background: #fff;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .era time {
+      display: block;
+      font-family: var(--display);
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .era p { color: #3f3c36; font-size: 15px; line-height: 1.4; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pillar {
+      padding: 18px 16px 20px;
+      background: rgba(18, 17, 14, 0.06);
+      min-height: 220px;
+    }
+
+    .pillar .num {
+      font-family: var(--display);
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .pillar h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .pillar p { font-size: 15px; line-height: 1.4; color: #3a372f; }
+
+    .bars { display: grid; gap: 14px; margin-top: 4px; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 92px;
+      gap: 12px;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .track {
+      height: 14px;
+      background: var(--paper-2);
+      position: relative;
+    }
+
+    .fill {
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .fill.ember { background: var(--ember); }
+    .fill.mute { background: #8a8478; }
+
+    .bar-row output {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      flex: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line-dark);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b665c;
+    }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .callouts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .callout {
+      background: #fff;
+      padding: 16px;
+      min-height: 150px;
+    }
+
+    .callout strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .callout p { color: #3f3c36; font-size: 15px; line-height: 1.35; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .light .chip { border-color: var(--line-dark); }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .list li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: 7px;
+      background: var(--volt);
+    }
+
+    .light .list li::before { background: var(--ink); }
+
+    .takeaways {
+      display: grid;
+      gap: 10px;
+      counter-reset: take;
+    }
+
+    .takeaways li {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      border-top: 1px solid var(--line-dark);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.3;
+    }
+
+    .takeaways li::before {
+      counter-increment: take;
+      content: counter(take, decimal-leading-zero);
+      font-family: var(--display);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .sources {
+      columns: 2;
+      column-gap: 32px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .sources li { margin: 0 0 12px 18px; break-inside: avoid; }
+    .sources a { color: inherit; }
+
+    .footnote {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--mute);
+      max-width: 78ch;
+      line-height: 1.4;
+    }
+
+    .light .footnote, .volt .footnote { color: #5e5a52; }
+
+    .chrome {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: rgba(10, 10, 8, 0.92);
+      color: var(--paper);
+      z-index: 5;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 64px;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      z-index: 6;
+    }
+
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--volt);
+    }
+
+    .chrome-group { display: flex; align-items: center; gap: 8px; }
+
+    .chrome button {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid rgba(244, 240, 230, 0.28);
+      min-width: 42px;
+      height: 38px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .chrome button:hover, .chrome button:focus-visible {
+      border-color: var(--volt);
+      outline: none;
+    }
+
+    .count {
+      min-width: 72px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      font-size: 14px;
+    }
+
+    .hint { color: #b7b1a6; font-size: 13px; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #0b0b09;
+      z-index: 8;
+      display: none;
+      padding: 28px 28px 88px;
+      overflow: auto;
+    }
+
+    .overlay.open { display: block; }
+
+    .overlay h2 { color: var(--paper); margin-bottom: 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .grid button {
+      text-align: left;
+      background: #1c1b17;
+      color: var(--paper);
+      border: 1px solid transparent;
+      padding: 14px;
+      min-height: 92px;
+      cursor: pointer;
+    }
+
+    .grid button.current { border-color: var(--volt); }
+    .grid button span {
+      display: block;
+      color: var(--volt);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .help p, .help li { color: #ddd6c8; line-height: 1.5; margin-bottom: 8px; }
+    .help ul { margin: 8px 0 0 18px; }
+
+    .notes {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 76px;
+      z-index: 7;
+      display: none;
+      background: #161512;
+      color: #efeae0;
+      border: 1px solid rgba(214, 255, 58, 0.35);
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      max-height: 28vh;
+      overflow: auto;
+    }
+
+    .notes.open { display: block; }
+    .notes strong { color: var(--volt); }
+
+    @media (max-height: 780px) {
+      h2 { font-size: clamp(34px, 5.4vw, 58px); margin-bottom: 12px; }
+      .slide { padding-top: 26px; }
+      .stat, .era, .pillar, .callout { min-height: 0; }
+      .stat { padding: 12px; }
+      .stat strong { font-size: clamp(32px, 3.6vw, 46px); }
+      .callout { padding: 12px; }
+      .callout strong { font-size: 34px; }
+      .footnote { margin-top: 10px; }
+    }
+
+    @media (max-width: 900px) {
+      .stats, .timeline, .pillars, .callouts, .split, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .era, .pillar, .stat, .callout { min-height: 0; }
+      h2 { max-width: none; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .bar-row output { text-align: left; }
+      .sources { columns: 1; }
+      .hint { display: none; }
+      .chrome {
+        height: auto;
+        min-height: 58px;
+        padding: 8px;
+        gap: 6px;
+      }
+      .chrome button {
+        min-width: 0;
+        height: 36px;
+        padding: 0 8px;
+        font-size: 13px;
+      }
+      .count { min-width: 52px; font-size: 13px; }
+      .slide { inset: 0 0 58px 0; }
+      .progress { bottom: 58px; }
+      .notes { left: 0; right: 0; bottom: 58px; max-height: 34vh; border-left: 0; border-right: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      html, body { overflow: visible; background: white; }
+      .chrome, .progress, .overlay, .notes { display: none !important; }
+      .slide {
+        display: flex !important;
+        position: relative;
+        page-break-after: always;
+        min-height: 100vh;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide dark title-slide active" data-title="Title" data-notes="Open by naming the briefing: Nike as a sport brand and as a public company in the middle of a reset. Figures run through the December 17, 2026 earnings release.">
+      <svg class="mark" viewBox="0 0 120 40" aria-hidden="true">
+        <path d="M8 28 C 28 30, 52 24, 78 14 C 92 8, 104 8, 112 12 C 96 10, 78 16, 58 26 C 40 34, 22 34, 8 28 Z" fill="#d6ff3a"/>
+      </svg>
+      <p class="kicker">Independent briefing · December 2026</p>
+      <h1>Nike<span>in full stride.</span></h1>
+      <p class="lede">How the world’s largest athletic brand was built, where the business stands now, and what the turnaround has to prove.</p>
+      <div class="spacer"></div>
+      <div class="meta-row">
+        <span>NYSE: NKE</span>
+        <span>Fiscal year ends May 31</span>
+        <span>Not affiliated with Nike, Inc.</span>
+      </div>
+    </section>
+
+    <section class="slide dark" data-title="Agenda" data-notes="Five movements: company, brand, numbers, reset, and what to watch. Keep the room oriented.">
+      <p class="kicker">Agenda</p>
+      <h2>Five questions.</h2>
+      <ol class="agenda">
+        <li><b>01</b><span>What Nike is today, and how it got here.</span></li>
+        <li><b>02</b><span>Why the brand still carries unusual cultural weight.</span></li>
+        <li><b>03</b><span>Where the $46 billion business actually comes from.</span></li>
+        <li><b>04</b><span>What Elliott Hill’s reset is trying to change.</span></li>
+        <li><b>05</b><span>Which numbers will show whether it is working.</span></li>
+      </ol>
+    </section>
+
+    <section class="slide dark" data-title="Nike today" data-notes="Lead with scale, then immediately note that scale and growth are different stories. FY2026 revenue was flat after the FY2024 peak.">
+      <p class="kicker">The company</p>
+      <h2>Still the scale leader.</h2>
+      <div class="stats">
+        <article class="stat"><strong>$46.4B</strong><span>Fiscal 2026 revenue, flat with the prior year and below the fiscal 2024 peak of $51.4 billion.</span></article>
+        <article class="stat"><strong>73,000</strong><span>Employees worldwide as of May 31, 2026, including retail and part-time staff.</span></article>
+        <article class="stat"><strong>3</strong><span>Brands under Nike, Inc.: Nike, Jordan, and Converse.</span></article>
+        <article class="stat"><strong>1990</strong><span>Year the Beaverton campus opened. It was renamed the Philip H. Knight Campus in October 2025.</span></article>
+      </div>
+      <p class="footnote">Source: Nike Form 10-K for the year ended May 31, 2026; Nike company materials. Nike describes itself as the largest seller of athletic footwear and apparel in the world.</p>
+    </section>
+
+    <section class="slide dark" data-title="Mission and brands" data-notes="The mission line is the company’s own. Then separate the three brands so Jordan and Converse are not treated as footnotes.">
+      <p class="kicker">Purpose and portfolio</p>
+      <div class="split">
+        <div>
+          <blockquote class="quote">Bring inspiration and innovation to every athlete in the world.
+            <cite>Nike mission. If you have a body, you are an athlete.</cite>
+          </blockquote>
+          <p class="copy">The 10-K strategy is to lead with sport, make products people want, build consumer connection, and serve people through digital platforms and retail.</p>
+        </div>
+        <div class="brands">
+          <article class="brand">
+            <h3>Nike</h3>
+            <p>The core brand across running, basketball, football, training, sportswear, and more. Fiscal 2026 Nike Brand revenue was $45.2 billion.</p>
+          </article>
+          <article class="brand">
+            <h3>Jordan</h3>
+            <p>Performance and streetwear under the Jumpman mark. Jordan Brand product revenue was $7.0 billion in fiscal 2026, down 3%.</p>
+          </article>
+          <article class="brand">
+            <h3>Converse</h3>
+            <p>Lifestyle footwear led by Chuck Taylor and Jack Purcell. Fiscal 2026 revenue fell 31% to $1.2 billion, and the brand is in a reset.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Origin" data-notes="Tell the origin as a sequence of decisions, not a nostalgia reel. Knight and Bowerman, the Onitsuka split, the name, the Swoosh, then the public company.">
+      <p class="kicker">Origin</p>
+      <h2>From a handshake to a public company.</h2>
+      <div class="timeline">
+        <article class="era">
+          <time>1964</time>
+          <p>Phil Knight and his Oregon coach Bill Bowerman found Blue Ribbon Sports on January 25, distributing Onitsuka Tiger shoes.</p>
+        </article>
+        <article class="era">
+          <time>1971</time>
+          <p>The company becomes Nike, named for the Greek goddess of victory. Carolyn Davidson’s Swoosh first appears on June 18.</p>
+        </article>
+        <article class="era">
+          <time>1972</time>
+          <p>Bowerman’s waffle sole becomes the Moon Shoe. The Waffle Trainer follows in 1974 and helps the young brand break out.</p>
+        </article>
+        <article class="era">
+          <time>1980</time>
+          <p>Nike holds about half of the U.S. athletic shoe market and goes public in December.</p>
+        </article>
+      </div>
+      <p class="footnote">Later marks on the same arc: Air Jordan in 1985, Air Max in 1987, and Just Do It in 1988. Jeff Johnson is credited with proposing the Nike name.</p>
+    </section>
+
+    <section class="slide volt" data-title="Brand" data-notes="The brand argument: Nike sells a point of view about sport, then uses product to make that point of view tangible. Keep examples specific.">
+      <p class="kicker">The brand</p>
+      <h2>A point of view, then a product.</h2>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="num">01</div>
+          <h3>The Swoosh</h3>
+          <p>Designed by Carolyn Davidson and registered in 1974. It became a status mark because sport success and street style kept reinforcing each other.</p>
+        </article>
+        <article class="pillar">
+          <div class="num">02</div>
+          <h3>Just Do It</h3>
+          <p>Coined by Dan Wieden for the 1988 campaign. The first spot featured Walt Stack. Advertising Age later ranked it among the century’s defining slogans.</p>
+        </article>
+        <article class="pillar">
+          <div class="num">03</div>
+          <h3>Athlete stories</h3>
+          <p>From Jordan to current signature athletes, Nike builds demand through people and sport moments, including league partnerships such as the NBA, WNBA, and G League through 2037.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide light" data-title="Product" data-notes="Footwear still dominates. Mention the deliberate cutback in classic franchises: management reduced those styles by more than $2 billion.">
+      <p class="kicker">Product</p>
+      <h2>Footwear still carries the company.</h2>
+      <div class="two-col">
+        <div>
+          <div class="bars" aria-label="Nike Brand fiscal 2026 revenue by product">
+            <div class="bar-row"><span>Footwear</span><div class="track"><div class="fill" style="width:100%"></div></div><output>$29.5B</output></div>
+            <div class="bar-row"><span>Apparel</span><div class="track"><div class="fill ember" style="width:46%"></div></div><output>$13.4B</output></div>
+            <div class="bar-row"><span>Equipment</span><div class="track"><div class="fill mute" style="width:7%"></div></div><output>$2.2B</output></div>
+          </div>
+          <p class="footnote">Nike Brand only, fiscal 2026. Footwear was $29.5 billion of $45.2 billion. Bars are scaled to footwear.</p>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Innovation is aimed at performance first: cushioning, racing shoes, kits, and fit.</li>
+            <li>In fiscal 2026, Nike reduced classic footwear franchises by more than $2 billion to rebalance the assortment.</li>
+            <li>By late 2026, management was talking about platforms such as Nike Mind, Nike Free, and Nike Air, plus a wider racing lineup.</li>
+            <li>A large share of athletic product is also worn casually, which is why sportswear health matters so much.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark" data-title="Business model" data-notes="Nike designs and markets. Factories are mostly independent contractors outside the United States. Then split wholesale and Nike Direct.">
+      <p class="kicker">How the money is made</p>
+      <h2>Design here. Make elsewhere. Sell two ways.</h2>
+      <div class="stats">
+        <article class="stat"><strong>Design</strong><span>Nike develops footwear, apparel, equipment, and digital experiences, and holds the brands, patents, and athlete relationships.</span></article>
+        <article class="stat"><strong>Make</strong><span>Nearly all product is manufactured outside the United States by independent contract factories.</span></article>
+        <article class="stat"><strong>$27.5B</strong><span>Nike Brand wholesale revenue in fiscal 2026, up 6%. Partners include retailers and distributors.</span></article>
+        <article class="stat"><strong>$17.7B</strong><span>Nike Direct revenue in fiscal 2026, down 6%. This is owned stores plus Nike digital.</span></article>
+      </div>
+      <p class="footnote">The current strategy is to make Nike digital a fuller-price channel again and to rebuild wholesale presentation after several years of leaning harder into direct sales.</p>
+    </section>
+
+    <section class="slide light" data-title="Fiscal 2026" data-notes="Walk the income statement simply: revenue stalled, margin stabilized, profit eased. Call out that Q4 margin included a large one-time tariff recovery, so do not treat 49.2% as the run rate.">
+      <p class="kicker">Fiscal 2026 · year ended May 31, 2026</p>
+      <h2>Revenue held. Profit did not rebound.</h2>
+      <table>
+        <thead>
+          <tr><th>Measure</th><th class="num">FY 2024</th><th class="num">FY 2025</th><th class="num">FY 2026</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Revenue</td><td class="num">$51.4B</td><td class="num">$46.3B</td><td class="num">$46.4B</td></tr>
+          <tr><td>Gross margin</td><td class="num">44.6%</td><td class="num">42.7%</td><td class="num">42.9%</td></tr>
+          <tr><td>Net income</td><td class="num">$5.70B</td><td class="num">$3.22B</td><td class="num">$3.11B</td></tr>
+          <tr><td>Diluted EPS</td><td class="num">$3.73</td><td class="num">$2.16</td><td class="num">$2.10</td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">Fiscal 2026 revenue was flat as reported and down 2% currency-neutral. Full-year gross margin included a benefit from expected recovery of certain IEEPA tariffs. Excluding that benefit, management said gross margin would have been 40.8% and EPS $1.58. Cash, equivalents, and short-term investments were $9.0 billion at year end. Nike returned about $2.5 billion to shareholders, mostly as dividends.</p>
+    </section>
+
+    <section class="slide light" data-title="Geography" data-notes="North America is the profit and growth engine. Greater China is the clearest geographic problem, down 11% in fiscal 2026.">
+      <p class="kicker">Where revenue comes from</p>
+      <h2>North America carries the map.</h2>
+      <div class="bars" aria-label="Fiscal 2026 Nike Brand revenue by geography">
+        <div class="bar-row"><span>North America</span><div class="track"><div class="fill" style="width:100%"></div></div><output>$20.5B</output></div>
+        <div class="bar-row"><span>EMEA</span><div class="track"><div class="fill" style="width:61%"></div></div><output>$12.6B</output></div>
+        <div class="bar-row"><span>APLA</span><div class="track"><div class="fill mute" style="width:30%"></div></div><output>$6.2B</output></div>
+        <div class="bar-row"><span>Greater China</span><div class="track"><div class="fill ember" style="width:29%"></div></div><output>$5.8B</output></div>
+      </div>
+      <div class="callouts" style="margin-top:22px">
+        <article class="callout"><strong>+5%</strong><p>North America revenue growth in fiscal 2026, the region that offset declines elsewhere.</p></article>
+        <article class="callout"><strong>−11%</strong><p>Greater China revenue decline, with weaker traffic, promotions, and marketplace inventory.</p></article>
+        <article class="callout"><strong>$7.5B</strong><p>Company inventory at May 31, 2026, flat with the prior year.</p></article>
+      </div>
+      <p class="footnote">Nike Brand geographic revenue, fiscal 2026. EMEA is Europe, Middle East, and Africa. APLA is Asia Pacific and Latin America. Converse is reported separately.</p>
+    </section>
+
+    <section class="slide dark" data-title="Latest quarter" data-notes="This is the newest print: quarter ended November 30, 2026, reported December 17. Performance was flat; Sportswear and Jordan fell hard. Guidance still calls for a high-single-digit revenue decline in fiscal 2027.">
+      <p class="kicker">Fiscal 2027 second quarter · reported December 17, 2026</p>
+      <h2>Results still trail the reset.</h2>
+      <div class="stats">
+        <article class="stat"><strong>$11.0B</strong><span>Quarterly revenue, down 11% from a year earlier. Analysts had expected about $11.10 billion.</span></article>
+        <article class="stat"><strong>40.8%</strong><span>Gross margin, up 20 basis points, helped by lower product costs and lower North America tariffs.</span></article>
+        <article class="stat"><strong>$0.37</strong><span>Diluted earnings per share. Net income fell 31% to $543 million.</span></article>
+        <article class="stat"><strong>−32%</strong><span>Greater China revenue, currency-neutral. On the same basis, North America fell 8%, EMEA 11%, and APLA 3%.</span></article>
+      </div>
+      <div class="chips">
+        <span class="chip">Nike Performance: flat</span>
+        <span class="chip">Nike Sportswear: −16%</span>
+        <span class="chip">Jordan: −13%</span>
+        <span class="chip">Basketball: mid-single-digit growth</span>
+      </div>
+      <p class="footnote">Fiscal 2027 guidance: revenue down high-single digits, adjusted operating margin about 6%. Management said cleaner revenue will keep pressure on near-term results.</p>
+    </section>
+
+    <section class="slide light" data-title="The reset" data-notes="Name the sequence: Hill returned in 2024, Win Now and the Sport Offense in fiscal 2026, Full Stride Ahead at the November 2026 Investor Day. Dave Denton is the CFO on the latest call.">
+      <p class="kicker">Strategy</p>
+      <h2>Hill’s reset, in four steps.</h2>
+      <div class="timeline">
+        <article class="era">
+          <time>2024</time>
+          <p>Elliott Hill, a Nike employee since 1988, returns as president and CEO. Mark Parker is executive chairman. Phil Knight is chairman emeritus.</p>
+        </article>
+        <article class="era">
+          <time>Win Now</time>
+          <p>Fiscal 2026 priorities: team culture, innovative product, brand strength, and service in countries and cities. About 8,000 people moved into sport teams.</p>
+        </article>
+        <article class="era">
+          <time>Offense</time>
+          <p>The Sport Offense organizes work by sport rather than by broad product categories, so running, football, and basketball each have a clearer owner.</p>
+        </article>
+        <article class="era">
+          <time>2026</time>
+          <p>At Investor Day, Nike introduced Full Stride Ahead: five priority sports, 23 priority countries, and a longer path back to industry-leading growth.</p>
+        </article>
+      </div>
+      <div class="chips">
+        <span class="chip">Running</span>
+        <span class="chip">Training</span>
+        <span class="chip">Global football</span>
+        <span class="chip">Basketball</span>
+        <span class="chip">Outdoor</span>
+        <span class="chip">Sportswear, including Jordan and Converse</span>
+      </div>
+    </section>
+
+    <section class="slide dark" data-title="What is working" data-notes="Give the turnaround credit where the filings and calls support it. Running is the cleanest proof point from fiscal 2026. Basketball and local product speed showed up in the latest quarter.">
+      <p class="kicker">Early evidence</p>
+      <h2>Sport is responding first.</h2>
+      <ul class="list">
+        <li>Nike Running delivered five consecutive quarters of double-digit growth through fiscal 2026 and added roughly $1 billion over that stretch.</li>
+        <li>In fiscal 2026, Nike said it gained 5 points of running market share in statement footwear across Western Europe and North America.</li>
+        <li>Wholesale revenue grew in fiscal 2026 as Nike repaired retail partnerships and refreshed more than 15,000 wholesale spaces.</li>
+        <li>In the latest quarter, basketball grew at a mid-single-digit rate, led in part by the Caitlin 1 launch. More than one-third of digital buyers of that collection were new to Nike Basketball.</li>
+        <li>Nike also showed a faster local model: the India-specific Vegam Run moved from design brief to confirmed product in 55 days.</li>
+      </ul>
+    </section>
+
+    <section class="slide light" data-title="What is hard" data-notes="Be direct. Sportswear and Jordan together are about half of revenue. China, Converse, direct traffic, and promotions are the open problems. Do not overclaim a recovery.">
+      <p class="kicker">Open problems</p>
+      <h2>The large businesses are the slow ones.</h2>
+      <div class="callouts">
+        <article class="callout"><strong>Half</strong><p>Sportswear and Jordan Streetwear together were about half of revenue, and both were still under pressure entering fiscal 2027.</p></article>
+        <article class="callout"><strong>China</strong><p>Greater China remains a reset: declining traffic, promotions, and inventory. Management expects the drag to continue through fiscal 2027.</p></article>
+        <article class="callout"><strong>Direct</strong><p>Nike is trying to discount less and sell more at full price. In the latest quarter, Nike Brand digital fell 13% and owned stores fell 4%.</p></article>
+      </div>
+      <ul class="list" style="margin-top:22px">
+        <li>Converse revenue fell 27% in the latest quarter and is being narrowed around its core lifestyle franchises.</li>
+        <li>Management has pointed to weaker discretionary spending and a more promotional marketplace across regions.</li>
+        <li>Tariffs remain a cost factor, even as the latest quarter’s gross margin got some relief from lower North America tariff costs.</li>
+      </ul>
+    </section>
+
+    <section class="slide dark" data-title="Supply chain" data-notes="Manufacturing concentration is a strategic fact, not a footnote. Vietnam is the largest footwear and apparel source. Contract factories, not Nike-owned plants, make nearly everything.">
+      <p class="kicker">Supply chain</p>
+      <h2>Made by partners, mostly in Asia.</h2>
+      <div class="two-col">
+        <div>
+          <p class="copy" style="margin-bottom:16px">As of May 31, 2026, contract manufacturers ran 95 finished-goods footwear factories in 11 countries and 321 apparel factories in 34 countries.</p>
+          <div class="bars">
+            <div class="bar-row"><span>Vietnam, shoes</span><div class="track" style="background:rgba(255,255,255,0.12)"><div class="fill" style="width:100%; background:var(--volt)"></div></div><output>52%</output></div>
+            <div class="bar-row"><span>Indonesia, shoes</span><div class="track" style="background:rgba(255,255,255,0.12)"><div class="fill" style="width:52%; background:var(--volt)"></div></div><output>27%</output></div>
+            <div class="bar-row"><span>China, shoes</span><div class="track" style="background:rgba(255,255,255,0.12)"><div class="fill" style="width:31%; background:#f4f0e6"></div></div><output>16%</output></div>
+          </div>
+          <p class="footnote">Share of fiscal 2026 Nike Brand footwear production.</p>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Apparel production was led by Vietnam at 34%, Cambodia at 15%, and China at 12%.</li>
+            <li>Four footwear contractors together made about 60% of Nike Brand shoes.</li>
+            <li>Nike Air cushioning is supplied in part by a wholly owned subsidiary, with facilities including sites near Beaverton and in Vietnam.</li>
+            <li>The operating risk is concentration: trade rules, factory capacity, and input costs can move margin even when demand is steady.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide volt" data-title="2031 framework" data-notes="These are company targets, not forecasts you should endorse. Read them as the scoreboard management chose at Investor Day.">
+      <p class="kicker">Investor Day framework · November 2026</p>
+      <h2>The scoreboard through fiscal 2031.</h2>
+      <div class="callouts">
+        <article class="callout"><strong>~$5B</strong><p>Incremental revenue from the start of fiscal 2028 through fiscal 2031, using fiscal 2027 as the base year.</p></article>
+        <article class="callout"><strong>12–14%</strong><p>Operating margin target by fiscal 2031. Latest-quarter operating margin was 7.4%.</p></article>
+        <article class="callout"><strong>$3.00–$3.50</strong><p>Adjusted diluted EPS target by fiscal 2031, excluding Pace restructuring and severance charges.</p></article>
+        <article class="callout"><strong>$12B</strong><p>Dividends Nike expects to return to shareholders from Investor Day through fiscal 2031.</p></article>
+        <article class="callout"><strong>~$2.5B</strong><p>Annual run-rate savings targeted by fiscal 2031 under the Pace productivity program, before reinvestment.</p></article>
+        <article class="callout"><strong>23</strong><p>Priority countries expected to drive about 90% of revenue growth from fiscal 2028 through fiscal 2031.</p></article>
+      </div>
+      <p class="footnote">Targets are Nike’s own forward-looking statements from Investor Day materials. They are not results, and they can change.</p>
+    </section>
+
+    <section class="slide light" data-title="Takeaways" data-notes="Close on judgment, not slogans. Nike is large, the brand is intact, and the financial recovery is unfinished.">
+      <p class="kicker">Close</p>
+      <h2>What to remember.</h2>
+      <ol class="takeaways">
+        <li>Nike remains the scale leader in athletic footwear and apparel, with fiscal 2026 revenue of $46.4 billion.</li>
+        <li>The brand system — Swoosh, athlete stories, and Just Do It — is still the company’s deepest advantage.</li>
+        <li>Growth stalled after fiscal 2024. Performance sport is recovering faster than sportswear, Jordan, China, and Converse.</li>
+        <li>Management is accepting weaker near-term sales to clean up inventory, discounting, and the product mix.</li>
+        <li>The real test is execution: full-price demand, a healthier China business, and progress toward the fiscal 2031 margin and earnings targets.</li>
+      </ol>
+    </section>
+
+    <section class="slide dark" data-title="Sources" data-notes="Invite questions. Point to the filings if someone wants the exact tables. This briefing is independent and uses public company materials.">
+      <p class="kicker">Sources and notes</p>
+      <h2>Where the figures come from.</h2>
+      <ul class="sources">
+        <li>Nike, Inc. Form 10-K for the fiscal year ended May 31, 2026, including revenue, margin, employees, brands, and manufacturing disclosures.</li>
+        <li>Nike fiscal 2026 fourth-quarter and full-year results, June 30, 2026, and the accompanying earnings call.</li>
+        <li>Nike fiscal 2027 second-quarter results, December 17, 2026, for the quarter ended November 30, 2026.</li>
+        <li>Nike Investor Day materials and the Full Stride Ahead framework discussed in November and December 2026.</li>
+        <li>Nike company pages for leadership and the Philip H. Knight Campus.</li>
+        <li>Historical brand facts, including the 1964 founding, the 1971 name and Swoosh, the 1980 IPO, and the 1988 Just Do It campaign, follow widely published company history.</li>
+      </ul>
+      <p class="footnote">This is an independent educational briefing prepared in December 2026. It is not sponsored by Nike, Inc. Currency-neutral figures are company non-GAAP measures. Rounded billions can differ slightly from the statements of income.</p>
+    </section>
+  </div>
+
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <div class="chrome">
+    <div class="chrome-group">
+      <button type="button" id="overviewBtn" aria-label="Open slide overview">Overview</button>
+      <button type="button" id="notesBtn" aria-label="Toggle speaker notes">Notes</button>
+      <button type="button" id="helpBtn" aria-label="Open keyboard help">?</button>
+    </div>
+    <div class="hint">Arrows or space to move · F fullscreen · O overview</div>
+    <div class="chrome-group">
+      <button type="button" id="prevBtn" aria-label="Previous slide">Prev</button>
+      <div class="count" id="count" aria-live="polite">1 / 18</div>
+      <button type="button" id="nextBtn" aria-label="Next slide">Next</button>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-live="polite"></aside>
+
+  <div class="overlay" id="overview" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+    <h2 id="overviewTitle">Slides</h2>
+    <div class="grid" id="overviewGrid"></div>
+  </div>
+
+  <div class="overlay help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Controls</h2>
+    <p>Use this deck in a browser. It works with a keyboard, the buttons, or a swipe.</p>
+    <ul>
+      <li>Right arrow, space, Page Down, or Next: following slide</li>
+      <li>Left arrow, Page Up, or Prev: previous slide</li>
+      <li>Home and End: first and last slide</li>
+      <li>O: overview · N: speaker notes · F: fullscreen · ?: this help</li>
+      <li>Escape closes an open panel</li>
+    </ul>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const count = document.getElementById("count");
+    const bar = document.getElementById("bar");
+    const notes = document.getElementById("notes");
+    const overview = document.getElementById("overview");
+    const help = document.getElementById("help");
+    const grid = document.getElementById("overviewGrid");
+    let index = 0;
+
+    slides.forEach((slide, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = `<span>${String(i + 1).padStart(2, "0")}</span>${slide.dataset.title}`;
+      button.addEventListener("click", () => {
+        go(i);
+        closePanels();
+      });
+      grid.appendChild(button);
+    });
+
+    function go(next) {
+      index = Math.max(0, Math.min(slides.length - 1, next));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      count.textContent = `${index + 1} / ${slides.length}`;
+      bar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      notes.innerHTML = `<strong>Notes · ${slides[index].dataset.title}.</strong> ${slides[index].dataset.notes}`;
+      [...grid.children].forEach((button, i) => button.classList.toggle("current", i === index));
+      history.replaceState(null, "", `#${index + 1}`);
+      slides[index].scrollTop = 0;
+    }
+
+    function closePanels() {
+      overview.classList.remove("open");
+      help.classList.remove("open");
+    }
+
+    function toggle(panel) {
+      const open = panel.classList.contains("open");
+      closePanels();
+      if (!open) panel.classList.add("open");
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => go(index + 1));
+    document.getElementById("prevBtn").addEventListener("click", () => go(index - 1));
+    document.getElementById("overviewBtn").addEventListener("click", () => toggle(overview));
+    document.getElementById("helpBtn").addEventListener("click", () => toggle(help));
+    document.getElementById("notesBtn").addEventListener("click", () => notes.classList.toggle("open"));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closePanels();
+        return;
+      }
+      if (overview.classList.contains("open") || help.classList.contains("open")) return;
+      if (["ArrowRight", " ", "PageDown", "Enter"].includes(event.key)) {
+        event.preventDefault();
+        go(index + 1);
+      } else if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) {
+        event.preventDefault();
+        go(index - 1);
+      } else if (event.key === "Home") {
+        go(0);
+      } else if (event.key === "End") {
+        go(slides.length - 1);
+      } else if (event.key === "o" || event.key === "O") {
+        toggle(overview);
+      } else if (event.key === "n" || event.key === "N") {
+        notes.classList.toggle("open");
+      } else if (event.key === "f" || event.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (event.key === "?" || event.key === "/") {
+        toggle(help);
+      }
+    });
+
+    let touchX = null;
+    document.addEventListener("touchstart", (event) => {
+      touchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    document.addEventListener("touchend", (event) => {
+      if (touchX == null) return;
+      const delta = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
+      touchX = null;
+    });
+
+    const fromHash = Number.parseInt(location.hash.slice(1), 10);
+    go(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+  </script>
+</body>
+</html>
